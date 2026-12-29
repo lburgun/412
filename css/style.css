@@ -1,0 +1,848 @@
+:root {
+  color-scheme: dark;
+  --bg: #100e0d;
+  --surface: rgba(14, 12, 11, 0.78);
+  --border: #231f1d;
+  --ink: #cdc7be;
+  --dim: #a09a92;
+  --blood: #a81812;
+  --blood-glow: rgba(168, 24, 18, 0.32);
+  --nav-h: 4.25rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #3a3330 #100e0d;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: clamp(1rem, 2.2vw, 1.15rem) / 1.7 "IM Fell English", Georgia, serif;
+  text-align: center;
+  min-height: 100svh;
+  overflow-x: clip;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+a:hover {
+  color: var(--blood);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--blood);
+  outline-offset: 3px;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: linear-gradient(rgba(12, 10, 9, 0.92), rgba(12, 10, 9, 0.6) 65%, transparent);
+}
+
+.navbar {
+  min-height: var(--nav-h);
+  padding: 0.6rem calc(clamp(1.25rem, 5vw, 5rem) + 6rem) 0.6rem clamp(1.25rem, 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.logo img {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.logo span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-links a {
+  position: relative;
+  padding: 0.35rem 0;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--blood);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.25s ease;
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-shrink: 0;
+}
+
+/* Audio control in nav */
+.audio-control {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.3rem;
+
+}
+
+.audio-btn {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.audio-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.audio-control.is-playing .audio-btn {
+  color: var(--ink);
+}
+
+.audio-btn .icon-sound-on {
+  display: none;
+}
+
+.audio-control.is-playing:not(.is-muted) .audio-btn .icon-sound-off {
+  display: none;
+}
+
+.audio-control.is-playing:not(.is-muted) .audio-btn .icon-sound-on {
+  display: block;
+}
+
+/* Le volume : un pouls dessiné sous le curseur natif */
+.vol {
+  position: relative;
+  display: block;
+  width: 7rem;
+  height: 2.1rem;
+}
+
+#pouls {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.vol-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.vol-slider::-webkit-slider-runnable-track {
+  height: 100%;
+  background: transparent;
+}
+
+.vol-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 6px;
+  height: 100%;
+  border: solid transparent;
+  border-width: 7px 2px;
+  background: var(--ink) padding-box;
+}
+
+.vol-slider:hover::-webkit-slider-thumb {
+  background-color: #fff;
+}
+
+.vol-slider::-moz-range-track {
+  background: transparent;
+}
+
+.vol-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 6px;
+  height: 100%;
+  border: solid transparent;
+  border-width: 7px 2px;
+  border-radius: 0;
+  background: var(--ink) padding-box;
+}
+
+/* Burger button (mobile) */
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.burger span {
+  display: block;
+  width: 1.2rem;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.burger[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+
+.burger[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+/* Scènes : tout est dessiné en gros pixels tramés, comme le teaser */
+section {
+  position: relative;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.toile {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+h1,
+h2 {
+  font-family: "Grenze Gotisch", serif;
+  line-height: 0.95;
+}
+
+h2 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  font-weight: 800;
+}
+
+.hero,
+.loi {
+  height: 100svh;
+}
+
+/* La brume du casque descend sur la section suivante */
+.hero .scene {
+  overflow: visible;
+}
+
+.hero .toile {
+  height: 128%;
+}
+
+.hero-secours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: brightness(0.3) contrast(1.5);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent);
+}
+
+.hero-pret .hero-secours {
+  display: none;
+}
+
+.hero-content {
+  position: absolute;
+  left: clamp(1.25rem, 5vw, 5rem);
+  bottom: clamp(1.75rem, 6svh, 4rem);
+  text-align: left;
+}
+
+h1 {
+  font-size: clamp(8rem, 20vw, 20rem);
+  font-family: "UnifrakturCook", "Grenze Gotisch", serif;
+  font-weight: 700;
+  line-height: 0.72;
+}
+
+/* Un os usé, plus clair en haut */
+h1 span {
+  display: inline-block;
+  margin: -0.2em 0;
+  padding: 0.2em 0.04em 0.2em 0;
+  color: transparent;
+  background: linear-gradient(#ddd5c7 25%, #b9afa0 55%, #7d7368 82%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.release {
+  position: relative;
+  margin-top: clamp(2.75rem, 9svh, 5.5rem);
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  text-shadow: 0 0 8px #000, 0 0 2px #000;
+}
+
+/* Le commandement, dans une écriture de manuscrit du XIVe siècle */
+.verset {
+  position: absolute;
+  inset: 0 1.25rem;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  font: clamp(2.3rem, 6vw, 5.2rem)/1.1 "Jacquard 24", Ponomar, "Yuji Syuku", serif;
+  text-wrap: balance;
+}
+
+.verset-ref {
+  color: #c62a21;
+  font-size: 0.45em;
+}
+
+:lang(ja) .verset {
+  font-size: clamp(1.8rem, 4.6vw, 4rem);
+}
+
+/* Le mur de chair, derrière le texte */
+.mur {
+  height: 118svh;
+  min-height: 36rem;
+}
+
+.mur {
+  z-index: 1;
+}
+
+/* Une scène apparaît quand elle est prête */
+.mur .toile,
+.studio .toile {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+.mur .toile.pret,
+.studio .toile.pret {
+  opacity: 1;
+}
+
+/* Le mur déborde : ses racines entrent dans les sections voisines */
+.mur .toile {
+  top: -22svh;
+  height: calc(100% + 38svh);
+  image-rendering: auto;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.toile:focus-visible {
+  outline: 2px solid var(--blood);
+  outline-offset: -8px;
+}
+
+.mur-texte {
+  position: absolute;
+  left: clamp(1.25rem, 5vw, 5rem);
+  right: 1.25rem;
+  bottom: 13svh;
+  text-align: left;
+  pointer-events: none;
+  text-shadow: 0 0 14px #000, 0 0 4px #000;
+}
+
+.mur-texte p {
+  margin-top: 0.75rem;
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+/* Le studio : la table, éclairée par la souris */
+.studio {
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+
+.table-secours {
+  position: absolute;
+  inset: var(--nav-h) 0 0 auto;
+  width: min(100%, 62vw);
+  height: calc(100% - var(--nav-h));
+  mix-blend-mode: lighten;
+  object-fit: contain;
+  object-position: 100% 100%;
+  image-rendering: pixelated;
+  opacity: 0.7;
+}
+
+.table-secours[hidden] {
+  display: none;
+}
+
+.studio-texte {
+  position: absolute;
+  left: clamp(1.25rem, 5vw, 5rem);
+  right: 1.25rem;
+  top: 40svh;
+  text-align: left;
+  text-shadow: 0 0 14px #000, 0 0 4px #000;
+  pointer-events: none;
+}
+
+.studio h2 {
+  font-size: clamp(1.7rem, 3.6vw, 4.5rem);
+  overflow-wrap: anywhere;
+}
+
+.studio p {
+  margin-top: 0.75rem;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+}
+
+::selection {
+  background: #7d110d;
+  color: #fff;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  z-index: 1;
+  padding: 4.5rem 1.25rem 3rem;
+  color: var(--dim);
+  font-size: 0.95rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.lien-legal {
+  display: inline-block;
+  padding: 0.6rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.lien-legal:hover {
+  color: var(--ink);
+}
+
+/* La page des mentions légales */
+.page-legale {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+  text-align: left;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+.page-legale .haut {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}
+
+.page-legale a {
+  display: inline-block;
+  padding: 0.3rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  overflow-wrap: anywhere;
+}
+
+.page-legale h1 {
+  margin: 3rem 0 1rem;
+  font: 800 clamp(2.2rem, 7vw, 3.4rem)/1 "Grenze Gotisch", serif;
+}
+
+.page-legale h2 {
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.8rem;
+}
+
+.page-legale p,
+.page-legale li {
+  margin: 0 0 0.75rem;
+}
+
+.page-legale ul {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+/* Ce qu'il reste à compléter avant la mise en ligne */
+.page-legale mark {
+  padding: 0 0.3em;
+  color: #100e0d;
+  background: #e0b13c;
+}
+
+/* Les cierges : posés sur le bas de page, devant la table */
+#cierges {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 3.25rem);
+  width: 100%;
+  height: 12rem;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem 2.25rem;
+  font: 400 clamp(1.4rem, 4vw, 1.85rem) "Grenze Gotisch", serif;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  padding: 0.25rem 0.5rem;
+}
+
+.legal {
+  max-width: 36rem;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+/* Responsive Mobile Breakpoints */
+@media (max-width: 1040px) {
+  .burger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: calc(var(--nav-h) + env(safe-area-inset-top, 0px));
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
+    padding: 1rem 1.25rem 1.5rem;
+    background: rgba(5, 5, 5, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-0.5rem);
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+  }
+
+  .nav-links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    font-size: 1.2rem;
+    border-radius: 0.5rem;
+  }
+
+  .nav-links a:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .nav-links a::after {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .navbar {
+    padding: 0.5rem 7.4rem 0.5rem 0.85rem;
+    gap: 0.5rem;
+  }
+
+  .logo {
+    font-size: 0.9rem;
+    gap: 0.45rem;
+  }
+
+  .logo img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .vol {
+    width: 4.2rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .logo span {
+    display: none;
+  }
+
+  .vol {
+    width: 4.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .studio-texte {
+    top: auto;
+    bottom: calc(9rem + 3svh);
+  }
+
+  .table-secours {
+    width: 100%;
+    height: 60%;
+  }
+
+  .studio h2 {
+    font-size: 8.4vw;
+  }
+
+
+  h1 {
+    font-size: 40vw;
+  }
+}
+
+/* La langue : elle descend de la mâchoire de la nav */
+.langues {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  right: clamp(1.25rem, 5vw, 5rem);
+  z-index: 60;
+}
+
+.bouche {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--nav-h);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 1rem/1 "IM Fell English", Georgia, serif;
+  cursor: pointer;
+}
+
+.dents {
+  position: relative;
+  width: 56px;
+  height: 58px;
+}
+
+.dents i {
+  position: absolute;
+  left: 0;
+  width: 56px;
+  transition: transform 0.25s ease;
+}
+
+.dents i:first-child {
+  top: 0;
+  height: 28px;
+  background: url("../assets/images/dents-haut.webp") 0 0 / 100% 100% no-repeat;
+  transform: translateY(4px);
+}
+
+.dents i:last-child {
+  bottom: 0;
+  height: 30px;
+  background: url("../assets/images/dents-bas.webp") 0 0 / 100% 100% no-repeat;
+  transform: translateY(-4px);
+}
+
+.bouche:hover .dents i,
+.tiree .dents i {
+  transform: none;
+}
+
+/* Glissée entre les deux mâchoires : sous les dents du haut, sur celles du bas */
+.dents i:first-child {
+  z-index: 2;
+}
+
+.langue {
+  position: absolute;
+  z-index: 1;
+  top: 27px;
+  right: -12px;
+  width: 140px;
+  height: 420px;
+  margin: 0;
+  padding: 86px 4px 0 14px;
+  list-style: none;
+  background: url("../assets/images/langue.webp") 0 0 / 140px 420px no-repeat;
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  pointer-events: none;
+  transition: clip-path 0.3s ease-in, visibility 0s 0.3s;
+}
+
+.tiree .langue {
+  clip-path: inset(0);
+  visibility: visible;
+  transition: clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Textes couleur de dent pourrie */
+#bouche-code,
+.langue button {
+  color: #d8c65c;
+  background: linear-gradient(#f3ebb0 25%, #cdb94a 60%, #86802a 88%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.langue button {
+  display: block;
+  width: 100%;
+  min-height: 34px;
+  padding: 0;
+  border: 0;
+  font: 1.15rem/34px "IM Fell English", Georgia, serif;
+  filter: drop-shadow(0 1px 0 #160203) drop-shadow(0 0 2px #160203) drop-shadow(0 0 4px #160203);
+  cursor: pointer;
+}
+
+/* Les premières lignes suivent la courbe de la langue */
+.langue li:nth-child(1) {
+  transform: translateX(11px);
+}
+
+.langue li:nth-child(2) {
+  transform: translateX(4px);
+}
+
+.tiree .langue button {
+  pointer-events: auto;
+}
+
+.langue button:hover,
+.langue button[aria-current] {
+  background-image: linear-gradient(#fbffd0 25%, #c9d24a 60%, #7f9a2c 88%);
+  text-decoration: underline #b9c04a 1px;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 560px) {
+  .langues {
+    right: 0.85rem;
+  }
+}
+
+@media (max-height: 440px) {
+  .langue {
+    height: calc(100svh - 32px);
+    overflow-y: auto;
+  }
+}
+
+/* Très petits téléphones : le bouton du son suffit */
+@media (max-width: 370px) {
+  .vol {
+    display: none;
+  }
+}

@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>412, a horror game by Omniscient Monkey Games</title>
+  <meta name="claude:search" content="Site of 412, a horror game set in the 1300s where you do not know your own name. Studio Omniscient Monkey Games, Instagram and TikTok. Announcement planned for 2027.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100e0d">
+  <link rel="icon" href="assets/images/logo.jpg">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar" aria-label="Main navigation" data-t-aria="navMain">
+      <a class="logo" href="#accueil">
+        <img src="assets/images/logo.jpg" alt="" width="38" height="38">
+        <span>Omniscient Monkey Games</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#accueil" data-t="accueil">Home</a>
+        <a href="#jeu" data-t="jeu">The game</a>
+        <a href="#studio" data-t="studio">The studio</a>
+        <a href="#contact" data-t="contact">Contact</a>
+      </div>
+
+      <div class="nav-controls">
+        <div class="audio-control" id="audio-control" role="group" aria-label="Ambient sound controls" data-t-aria="sonGroupe">
+          <button id="nav-sound-toggle" class="audio-btn" type="button" aria-pressed="false" aria-label="Turn on ambient sound" data-t-aria="sonOn">
+            <svg class="icon-sound-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+            <svg class="icon-sound-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <span class="vol">
+          <canvas id="pouls" aria-hidden="true"></canvas>
+          <input id="nav-volume" class="vol-slider" type="range" min="0" max="100" value="50" aria-label="Volume" data-t-aria="volume">
+          </span>
+        </div>
+
+        <button id="nav-burger" class="burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu" data-t-aria="menuOn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- La bouche : on en tire la langue pour choisir la sienne -->
+  <div class="langues" id="langues">
+    <button class="bouche" id="bouche" type="button" aria-expanded="false" aria-controls="langue-liste" aria-label="Change language" data-t-aria="langue">
+      <span id="bouche-code">EN</span>
+      <span class="dents" aria-hidden="true"><i></i><i></i></span>
+    </button>
+    <ul class="langue" id="langue-liste"></ul>
+  </div>
+  <script src="js/langues.js"></script>
+
+  <main id="contenu">
+    <section id="accueil" class="hero">
+      <div class="scene">
+        <canvas id="hero-canvas" class="toile" role="img" aria-label="A figure in a pointed hood. Through its only hole, a tired eye watches you." data-t-aria="heroAlt"></canvas>
+        <img class="hero-secours" src="assets/images/poster.jpg" alt="">
+        <div class="hero-content" id="hero-content">
+          <h1><span>412</span></h1>
+          <p class="release" data-t="accroche">A horror game. Announcement in 2027.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="loi" class="loi">
+      <div class="verset" id="verset">
+        <p class="verset-ref" data-t="versetRef">Exodus 20:13</p>
+        <p data-t="verset">Thou shalt not kill.</p>
+      </div>
+    </section>
+
+    <section id="jeu" class="mur">
+      <canvas id="mur-canvas" class="toile" tabindex="0" role="button" aria-label="A wall of flesh covered in eyes that follow you. Press to burst one." data-t-aria="murAlt"></canvas>
+      <div class="mur-texte">
+        <h2 data-t="jeu">The game</h2>
+        <p data-t="genre">Psychological survival horror called “412”</p>
+      </div>
+    </section>
+
+    <section id="studio" class="studio">
+      <canvas id="table-canvas" class="toile" role="img" aria-label="A long table in candlelight. A heaped plate, and twelve bowls, most of them empty." data-t-aria="tableAlt"></canvas>
+      <img class="table-secours" id="table-secours" src="assets/images/table.png" alt="" loading="lazy" hidden>
+      <div class="studio-texte">
+        <h2>Omniscient Monkey Games</h2>
+        
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <canvas id="cierges" aria-hidden="true"></canvas>
+    <div class="socials">
+      <a href="https://www.instagram.com/omniscientmonkey.games/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.tiktok.com/@omniscient.monkey" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+        </svg>
+        <span>TikTok</span>
+      </a>
+    </div>
+    <p data-t="droits">© 2026 Omniscient Monkey Games. All rights reserved.</p>
+    <p class="legal" data-t="legal">412, its images, video and texts may not be reproduced without permission.</p>
+    <p class="legal" data-t="avert">Disturbing and gory images, flickering light. Not suitable for children.</p>
+    <p><a class="lien-legal" href="mentions-legales.html" data-t="mentions">Legal notice and privacy</a></p>
+  </footer>
+
+  <audio id="ambient-audio" loop preload="metadata" src="assets/sons/chant-gregorien-v3.mp3"></audio>
+  <script src="js/main.js" defer></script>
+  <script src="js/cauchemar.js" defer></script>
+  <script src="js/langue.js" defer></script>
+</body>
+</html>

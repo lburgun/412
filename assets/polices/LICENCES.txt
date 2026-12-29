@@ -1,0 +1,10 @@
+Polices du site 412, fournies par Google Fonts en fichiers réduits (woff2).
+Toutes sont sous SIL Open Font License, version 1.1 : https://openfontlicense.org
+Ce fichier doit rester avec les polices.
+
+UnifrakturCook   Copyright (c) 2010 j. 'mach' wust with Reserved Font Name UnifrakturCook. Copyright (c) 2009 Peter Wiegel.
+Grenze Gotisch   Copyright 2020 The Grenze Gotisch Project Authors (https://github.com/Omnibus-Type/Grenze-Gotisch)
+IM Fell English  https://fonts.google.com/specimen/IM+Fell+English/license
+Jacquard 24      Copyright 2023 The Soft Type Project Authors (https://github.com/scfried/soft-type-jacquard)
+Ponomar          Copyright 2025 The Ponomar Project Authors (https://github.com/slavonic/ponomar)
+Yuji Syuku       Copyright 2021 The Yuji Project Authors (https://github.com/Kinutafontfactory/Yuji)
